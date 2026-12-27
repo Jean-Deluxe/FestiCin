@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Où se montre le cinéma ?</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Inter:wght@400;600&family=Lora&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ACCUEIL -->
+<header class="sombre" id="accueil">
+  <nav class="site-nav" aria-label="Navigation principale">
+    <b class="mono">CINÉMA / TERRITOIRES</b>
+    <div class="site-nav__links">
+      <a href="#carte">01 <span>Carte</span></a>
+      <a href="#frise">02 <span>Frise</span></a>
+      <a href="#portrait">03 <span>Portrait</span></a>
+      <a href="#conclusion">Conclusion</a>
+    </div>
+  </nav>
+  <div class="deux">
+    <div>
+      <p class="surtitre">Récit interactif / France 2019</p>
+      <h1>Où se montre<br>le cinéma ?</h1>
+      <p>Les festivals en France, photographie 2019</p>
+      <a class="bouton" href="#prologue">Entrer dans le récit ↓</a>
+    </div>
+    <div class="bobine" aria-hidden="true"></div>
+  </div>
+</header>
+
+<section id="prologue" class="deux">
+  <div class="chiffre sombre"><span class="surtitre">Depuis 2000</span><strong>7 sur 10</strong><span>festivals dont l’année est connue</span></div>
+  <div>
+    <h2>Plus de festivals,<br>de nouveaux territoires.</h2>
+    <p>Sept festivals datés sur dix ont été créés depuis 2000. Ils se sont implantés dans de nouveaux territoires, mais le Sud et l’Île-de-France restent des foyers importants. La programmation est plurielle, sans être plus diversifiée qu’avant.</p>
+  </div>
+</section>
+
+<section class="beige deux">
+  <h2>684 festivals<br>de cinéma.</h2>
+  <div>
+    <p>En 2019, la France comptait 684 festivals de cinéma et d’audiovisuel, soit environ un festival sur dix, toutes disciplines confondues.</p>
+    <p class="accent">Où se déroulent-ils ? Depuis quand existent-ils ? Quel cinéma défendent-ils ?</p>
+  </div>
+</section>
+
+<!-- CHAPITRE 01 -->
+<section id="carte">
+  <p class="surtitre">Chapitre 01 / La carte</p>
+  <h2>Où se déroulent-ils ?</h2>
+  <div class="chapitre">
+    <iframe src="pages/carte.html" title="Carte des festivals"></iframe>
+    <aside>
+      <h3>Des foyers historiques, puis le reste du territoire</h3>
+      <p class="nombres"><span><b>41 → 99</b>départements</span><span><b>126 → 306</b>communes</span></p>
+      <p>Jusqu’en 1989, plus d’un festival sur deux se tenait en Occitanie, Île-de-France, Provence-Alpes-Côte d’Azur et Auvergne-Rhône-Alpes. Ces régions représentent encore 44 % des festivals recensés en 2019.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- CHAPITRE 02 -->
+<section id="frise" class="sombre">
+  <p class="surtitre">Chapitre 02 / La frise</p>
+  <h2>Depuis quand existent-ils ?</h2>
+  <div class="chapitre">
+    <iframe src="pages/frise.html" title="Frise des créations"></iframe>
+    <aside>
+      <h3>Une croissance réelle, mais en dents de scie</h3>
+      <p class="nombres"><span><b>9</b>créations en 2002</span><span><b>29</b>créations en 2017</span></p>
+      <p>Le mouvement est continu, mais son rythme varie, avec des années fastes comme 2009 et 2017.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- CHAPITRE 03 : pleine largeur, la page a besoin de place -->
+<section id="portrait">
+  <p class="surtitre">Chapitre 03 / Le portrait</p>
+  <h2>Quel cinéma défendent-ils ?</h2>
+  <div class="deux">
+    <div><h3>Un cinéma pluriel, pas plus diversifié qu’avant</h3>
+      <p>Les proportions sont proches, quelle que soit l’époque de création. Clique sur un genre pour voir ses festivals.</p></div>
+    <p class="nombres"><span><b>37 %</b>un seul genre</span><span><b>25 %</b>les quatre genres</span></p>
+  </div>
+  <iframe class="large" src="pages/portrait.html" title="Portrait des genres"></iframe>
+</section>
+
+<section id="conclusion" class="sombre">
+  <p class="surtitre">Conclusion / Ce que l’on retient</p>
+  <div class="deux">
+    <h2>Un territoire qui s’ouvre,<br>sans s’uniformiser.</h2>
+    <div><p>Depuis 2000, les festivals se sont implantés dans de nouveaux départements. Le Sud et l’Île-de-France restent des foyers dominants, et la diversité des programmations ne date pas d’hier.</p>
+      <a class="bouton" href="#carte">Explorer la carte ↑</a></div>
+  </div>
+  <p class="nombres"><span><b>684</b>festivals recensés en 2019</span><span><b>69 %</b>des festivals datés créés depuis 2000</span><span><b>99</b>départements concernés</span></p>
+</section>
+
+<footer class="beige">
+  <p class="surtitre">Méthodologie / Sources et limites</p>
+  <div class="trois">
+    <p><b>01 / La source</b><br>« Liste des festivals en France », ministère de la Culture (data.gouv.fr), Licence Ouverte. Ni festivals disparus, ni fréquentation.</p>
+    <p><b>02 / Les années</b><br>Année exploitable pour 547 festivals sur 684, de 1959 à 2019.</p>
+    <p><b>03 / Genres et territoires</b><br>Genres renseignés pour 438 festivals sur 684. Les chiffres territoriaux sont des totaux, pas des taux par habitant.</p>
+  </div>
+</footer>
+
+<script>
+  // Chaque page en cadre envoie sa hauteur : on ajuste le bon cadre
+  addEventListener('message', e => {
+    for (const cadre of document.querySelectorAll('iframe'))
+      if (cadre.contentWindow === e.source && e.data.hauteur) cadre.style.height = e.data.hauteur + 'px';
+  });
+</script>
+</body>
+</html>
