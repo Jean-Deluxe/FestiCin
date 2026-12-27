@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Méthodologie · Où se montre le cinéma ?</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Inter:wght@400;600&family=Lora&display=swap" rel="stylesheet">
+<style>
+/* Couleurs de secours, remplacées par tokens.css s’il est présent */
+:root{--noir:#1A161C;--creme:#F7EDDE;--beige:#ECDECB;--rouge:#F05845;--brique:#A93226;--surface:#FFF9F0;--radius-md:14px}
+</style>
+<link rel="stylesheet" href="css/tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--noir);font:16px/1.6 Inter,sans-serif}
+header,section,footer{padding:56px max(24px,calc((100% - 1100px)/2))}
+.sombre{background:var(--noir);color:var(--creme)}
+.beige{background:var(--beige)}
+h1,h2,.chiffres b{font-family:Lora,serif;font-weight:400;line-height:1.1}
+h1{font-size:clamp(40px,6vw,76px);margin:8px 0 16px}
+h2{font-size:clamp(28px,4vw,44px);margin:0 0 28px}
+h3{margin:0 0 8px;font-size:18px}
+.surtitre{font:13px 'IBM Plex Mono',monospace;text-transform:uppercase;color:var(--brique);margin:0 0 8px}
+.sombre .surtitre,.sombre .chiffres b{color:var(--rouge)}
+a{color:inherit}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;padding:0;margin:0;list-style:none}
+.grille>*{background:var(--surface);color:var(--noir);border-radius:var(--radius-md);padding:24px}
+.grille p{margin:0 0 8px}
+.etapes{counter-reset:e}
+.etapes li::before{counter-increment:e;content:"0" counter(e);display:block;font:32px Lora,serif;color:var(--brique)}
+.chiffres{display:flex;flex-wrap:wrap;gap:48px}
+.chiffres span{display:grid}
+.chiffres b{font-size:52px}
+.bouton{display:inline-block;background:var(--rouge);color:var(--noir);padding:12px 22px;margin:0 8px 8px 0;border-radius:6px;font-weight:600;text-decoration:none}
+.etapes{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+</style>
+</head>
+<body>
+
+<header class="sombre">
+  <p class="surtitre">Méthodologie de travail</p>
+  <h1>Comment nous avons construit ce récit</h1>
+  <p>Des données aux trois visualisations de « Où se montre le cinéma ? ».</p>
+</header>
+
+<section>
+  <p class="surtitre">01 / Les données</p>
+  <h2>Une photographie de 2019</h2>
+  <p>Source : « Liste des festivals en France », ministère de la Culture (data.gouv.fr), Licence Ouverte. Les trois visualisations lisent le même fichier JSON, hébergé sur GitHub.</p>
+  <p class="chiffres"><span><b>684</b>festivals recensés</span><span><b>547</b>avec une année de création</span><span><b>438</b>avec des genres renseignés</span></p>
+  <p>Le fichier signale 9 doublons possibles et ne complète pas les informations manquantes.</p>
+  <h3>Télécharger les données</h3>
+  <p><a class="bouton" href="https://raw.githubusercontent.com/Jean-Deluxe/FestiCin/refs/heads/main/data/festivals_cinema_684.csv" data-fichier="festivals_cinema_684.csv">CSV ↓</a>
+     <a class="bouton" href="https://raw.githubusercontent.com/Jean-Deluxe/FestiCin/refs/heads/main/data/festivals_cinema_684.json" data-fichier="festivals_cinema_684.json">JSON ↓</a></p>
+</section>
+
+<section class="beige">
+  <p class="surtitre">02 / La démarche</p>
+  <h2>Six étapes</h2>
+  <ol class="grille etapes">
+    <li><h3>Organiser</h3><p>Nous sommes partis d’un plan d’exécution qui répartit le projet en quatre rôles : coordination et éditorialisation, recherche et préparation des données, conception UX/UI, puis intégration web. Chaque rôle a ses responsabilités et ses livrables. Cette répartition n’enferme personne : les membres peuvent contribuer au développement et aux tests des composants simples.</p></li>
+    <li><h3>Raconter</h3><p>Avant de choisir des graphiques, il fallait savoir ce que nous voulions faire comprendre. Le récit s’organise autour de trois questions : où se déroulent les festivals, depuis quand existent-ils et quel cinéma défendent-ils ? Chaque question devient un chapitre avec sa visualisation, encadré par une introduction et une conclusion.</p></li>
+    <li><h3>Préparer</h3><p>Le jeu de données rassemble 684 festivals, avec leur localisation, leur année de création, leurs genres, leur saison et leur site web. Son examen montre des manques : l’année est connue pour 547 festivals et les genres pour 438. Les doublons possibles sont signalés, et les informations absentes restent absentes plutôt que d’être devinées.</p></li>
+    <li><h3>Concevoir</h3><p>La maquette fixe le parcours de lecture, qui va de l’accueil à la méthodologie. La direction artistique alterne des fonds sombres et crème, relevés d’un rouge corail, avec une typographie à empattements pour les titres. Pour chaque visualisation, nous avons défini des interactions qui mènent d’une vue d’ensemble au détail d’un festival.</p></li>
+    <li><h3>Développer</h3><p>Chaque visualisation a sa propre page, ce qui permet de travailler et de corriger l’une sans casser les autres. La carte s’appuie sur Leaflet et regroupe les points proches. La frise utilise p5.js pour animer des bulles dans le temps. Les genres sont représentés avec D3.js, par des cylindres et des grappes de combinaisons.</p></li>
+    <li><h3>Assembler</h3><p>Les pages sont réunies dans un même récit, chacune affichée dans un cadre (iframe), avec des couleurs communes définies dans un fichier partagé. Cette étape consiste aussi à vérifier la cohérence des chiffres et des textes, le fonctionnement des interactions et la lisibilité sur ordinateur, tablette et mobile.</p></li>
+  </ol>
+</section>
+
+<section>
+  <p class="surtitre">03 / L’équipe</p>
+  <h2>Quatre rôles complémentaires</h2>
+  <ul class="grille">
+    <li><h3>Coordination et éditorial</h3>Suivi, récit, textes et cohérence.</li>
+    <li><h3>Données</h3>Recherche, préparation et documentation des sources.</li>
+    <li><h3>UX/UI</h3>Parcours, maquettes, palette et interactions.</li>
+    <li><h3>Intégration web</h3>Structure, assemblage et version fonctionnelle.</li>
+  </ul>
+</section>
+
+<section class="sombre">
+  <p class="surtitre">04 / Le fonctionnement</p>
+  <h2>Trois visualisations</h2>
+  <div class="grille">
+    <article><p class="surtitre">Où ?</p><h3>La carte</h3>
+      <p>Chaque festival géolocalisé est un point. Les points proches se regroupent et s’ouvrent au zoom.</p>
+      <p>Recherche, filtre, liste, fiche détaillée et choix du fond de carte.</p></article>
+    <article><p class="surtitre">Depuis quand ?</p><h3>La frise</h3>
+      <p>Les festivals sont filtrés par année, période de cinq ans ou décennie, puis affichés en bulles.</p>
+      <p>Navigation dans le temps, fiche au double-clic et son facultatif.</p></article>
+    <article><p class="surtitre">Quel cinéma ?</p><h3>Les genres</h3>
+      <p>Des cylindres comparent quatre genres. Quinze grappes montrent leurs combinaisons.</p>
+      <p>Un clic affiche les festivals correspondants.</p></article>
+  </div>
+</section>
+
+<section class="beige">
+  <p class="surtitre">05 / Les outils</p>
+  <h2>Avec quoi ?</h2>
+  <ul class="grille">
+    <li><h3>Socle</h3>HTML, CSS, JavaScript, JSON et GitHub.</li>
+    <li><h3>Visualisation</h3>Leaflet et fonds Esri (carte), p5.js et Web Audio (frise), D3.js (genres).</li>
+    <li><h3>Assistance</h3>ChatGPT et Claude pour la réflexion, le cadrage et le code.</li>
+  </ul>
+</section>
+
+<section>
+  <p class="surtitre">06 / Les limites</p>
+  <h2>Ce que la page ne dit pas</h2>
+  <ul>
+    <li>Les festivals disparus, la fréquentation et les publics ne sont pas renseignés.</li>
+    <li>La carte affiche les 679 festivals qui ont des coordonnées. Son filtre de genres reprend le texte brut, avec des variantes d’écriture.</li>
+    <li>La frise porte sur 2000-2025, mais les données s’arrêtent en 2019.</li>
+    <li>Un festival peut avoir plusieurs genres : les pourcentages dépassent 100 % au total.</li>
+    <li>Les couleurs des points de la carte et des bulles de la frise sont décoratives.</li>
+  </ul>
+</section>
+
+<footer class="sombre"><a href="index.html">← Retour au récit</a></footer>
+<script>
+// Un lien vers un autre site ne force pas le téléchargement : on récupère le fichier, puis on l’enregistre
+document.querySelectorAll('[data-fichier]').forEach(lien => lien.addEventListener('click', async e => {
+  e.preventDefault();
+  try {
+    const reponse = await fetch(lien.href);
+    if (!reponse.ok) throw new Error(reponse.status);
+    const url = URL.createObjectURL(await reponse.blob());
+    const a = Object.assign(document.createElement('a'), { href: url, download: lien.dataset.fichier });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch {
+    location.href = lien.href; // en cas d’échec, on ouvre le fichier
+  }
+}));
+</script>
+</body>
+</html>
