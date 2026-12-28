@@ -37,6 +37,37 @@ La source principale est la liste des festivals de cinéma en France publiée pa
 
 Les informations absentes ne sont pas complétées automatiquement. Les visualisations peuvent donc afficher des corpus différents selon la donnée disponible.
 
+### Structure après traitement
+
+Le JSON est un tableau de 684 objets, un par festival. Chaque objet contient les 22 champs ci-dessous. Le CSV reprend les mêmes colonnes ; les types indiqués correspondent au JSON, car un CSV ne conserve pas les types de données.
+
+| Champ               | Type JSON         | Description                                                                                                      |
+| ------------------- | ----------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `id`                | chaîne            | Identifiant du festival.                                                                                         |
+| `nom`               | chaîne            | Nom du festival.                                                                                                 |
+| `commune`           | chaîne ou `null`  | Commune renseignée.                                                                                              |
+| `code_insee`        | chaîne            | Code INSEE de la commune.                                                                                        |
+| `departement`       | chaîne ou `null`  | Département renseigné.                                                                                           |
+| `region`            | chaîne            | Région renseignée.                                                                                               |
+| `outre_mer`         | booléen           | Indique si le festival se trouve en outre-mer.                                                                   |
+| `lat`               | nombre ou `null`  | Latitude.                                                                                                        |
+| `lon`               | nombre ou `null`  | Longitude.                                                                                                       |
+| `annee_creation`    | nombre ou `null`  | Année de création, lorsqu’elle est connue.                                                                       |
+| `periode_creation`  | chaîne ou `null`  | Période de création regroupée par tranche.                                                                       |
+| `annee_anomalie`    | booléen           | Signale une anomalie associée à l’année de création.                                                             |
+| `genres_texte_brut` | chaîne ou `null`  | Genres sous forme de texte.                                                                                      |
+| `court_metrage`     | booléen ou `null` | Le festival programme du court métrage.                                                                          |
+| `documentaire`      | booléen ou `null` | Le festival programme du documentaire.                                                                           |
+| `fiction_long`      | booléen ou `null` | Le festival programme de la fiction longue.                                                                      |
+| `animation`         | booléen ou `null` | Le festival programme de l’animation.                                                                            |
+| `nb_genres`         | nombre ou `null`  | Nombre de genres renseignés parmi les quatre catégories.                                                         |
+| `profil_genres`     | chaîne            | Profil synthétique : « Un seul genre », « Plusieurs genres », « Quatre genres », « Autre » ou « Non renseigné ». |
+| `saison`            | chaîne ou `null`  | Période habituelle de déroulement.                                                                               |
+| `site_web`          | chaîne ou `null`  | Adresse du site du festival.                                                                                     |
+| `doublon_possible`  | booléen           | Signale un doublon potentiel.                                                                                    |
+
+Dans le JSON, `null` signifie que la valeur est absente ou inconnue ; ce n’est pas équivalent à `false`. Pour les quatre indicateurs de genres, `false` signifie que le genre n’est pas déclaré pour un festival dont les genres sont renseignés, tandis que `null` indique que l’information sur les genres manque.
+
 ## Technologies
 
 - HTML5 ;

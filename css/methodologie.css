@@ -119,3 +119,44 @@ a {
 .etapes {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
 }
+.structure-donnees {
+  margin-top: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.structure-donnees summary {
+  padding: 16px 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.structure-donnees[open] summary {
+  border-bottom: 1px solid var(--line);
+}
+.structure-donnees > p {
+  margin: 16px 20px;
+}
+.table-scroll {
+  overflow-x: auto;
+  padding: 0 20px;
+}
+.structure-donnees table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  color: var(--noir);
+  font-size: 14px;
+  text-align: left;
+}
+.structure-donnees th,
+.structure-donnees td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.structure-donnees th {
+  background: var(--beige);
+}
+.structure-donnees td:first-child {
+  white-space: nowrap;
+}

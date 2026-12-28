@@ -53,6 +53,153 @@
           >JSON ↓</a
         >
       </p>
+      <details class="structure-donnees">
+        <summary>Consulter la structure du fichier JSON (22 champs)</summary>
+        <p>
+          Le fichier contient un tableau de 684 objets, un par festival. Le CSV
+          reprend les mêmes colonnes. Les types ci-dessous décrivent les valeurs
+          du JSON ; <code>null</code> signifie que l’information est absente ou
+          inconnue.
+        </p>
+        <div
+          class="table-scroll"
+          role="region"
+          aria-label="Dictionnaire des champs du jeu de données"
+          tabindex="0"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Champ</th>
+                <th scope="col">Type JSON</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>id</code></td>
+                <td>chaîne</td>
+                <td>Identifiant du festival.</td>
+              </tr>
+              <tr>
+                <td><code>nom</code></td>
+                <td>chaîne</td>
+                <td>Nom du festival.</td>
+              </tr>
+              <tr>
+                <td><code>commune</code></td>
+                <td>chaîne ou <code>null</code></td>
+                <td>Commune renseignée.</td>
+              </tr>
+              <tr>
+                <td><code>code_insee</code></td>
+                <td>chaîne</td>
+                <td>Code INSEE de la commune.</td>
+              </tr>
+              <tr>
+                <td><code>departement</code></td>
+                <td>chaîne ou <code>null</code></td>
+                <td>Département renseigné.</td>
+              </tr>
+              <tr>
+                <td><code>region</code></td>
+                <td>chaîne</td>
+                <td>Région renseignée.</td>
+              </tr>
+              <tr>
+                <td><code>outre_mer</code></td>
+                <td>booléen</td>
+                <td>Indique si le festival se trouve en outre-mer.</td>
+              </tr>
+              <tr>
+                <td><code>lat</code></td>
+                <td>nombre ou <code>null</code></td>
+                <td>Latitude.</td>
+              </tr>
+              <tr>
+                <td><code>lon</code></td>
+                <td>nombre ou <code>null</code></td>
+                <td>Longitude.</td>
+              </tr>
+              <tr>
+                <td><code>annee_creation</code></td>
+                <td>nombre ou <code>null</code></td>
+                <td>Année de création, lorsqu’elle est connue.</td>
+              </tr>
+              <tr>
+                <td><code>periode_creation</code></td>
+                <td>chaîne ou <code>null</code></td>
+                <td>Période de création regroupée par tranche.</td>
+              </tr>
+              <tr>
+                <td><code>annee_anomalie</code></td>
+                <td>booléen</td>
+                <td>Signale une anomalie associée à l’année de création.</td>
+              </tr>
+              <tr>
+                <td><code>genres_texte_brut</code></td>
+                <td>chaîne ou <code>null</code></td>
+                <td>Genres sous forme de texte.</td>
+              </tr>
+              <tr>
+                <td><code>court_metrage</code></td>
+                <td>booléen ou <code>null</code></td>
+                <td>Le festival programme du court métrage.</td>
+              </tr>
+              <tr>
+                <td><code>documentaire</code></td>
+                <td>booléen ou <code>null</code></td>
+                <td>Le festival programme du documentaire.</td>
+              </tr>
+              <tr>
+                <td><code>fiction_long</code></td>
+                <td>booléen ou <code>null</code></td>
+                <td>Le festival programme de la fiction longue.</td>
+              </tr>
+              <tr>
+                <td><code>animation</code></td>
+                <td>booléen ou <code>null</code></td>
+                <td>Le festival programme de l’animation.</td>
+              </tr>
+              <tr>
+                <td><code>nb_genres</code></td>
+                <td>nombre ou <code>null</code></td>
+                <td>
+                  Nombre de genres renseignés parmi les quatre catégories.
+                </td>
+              </tr>
+              <tr>
+                <td><code>profil_genres</code></td>
+                <td>chaîne</td>
+                <td>
+                  Profil : « Un seul genre », « Plusieurs genres », « Quatre
+                  genres », « Autre » ou « Non renseigné ».
+                </td>
+              </tr>
+              <tr>
+                <td><code>saison</code></td>
+                <td>chaîne ou <code>null</code></td>
+                <td>Période habituelle de déroulement.</td>
+              </tr>
+              <tr>
+                <td><code>site_web</code></td>
+                <td>chaîne ou <code>null</code></td>
+                <td>Adresse du site du festival.</td>
+              </tr>
+              <tr>
+                <td><code>doublon_possible</code></td>
+                <td>booléen</td>
+                <td>Signale un doublon potentiel.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Pour les quatre indicateurs de genres, <code>false</code> signifie que
+          le genre n’est pas déclaré alors que les genres sont renseignés ;
+          <code>null</code> indique que cette information manque.
+        </p>
+      </details>
     </section>
 
     <section class="beige">
