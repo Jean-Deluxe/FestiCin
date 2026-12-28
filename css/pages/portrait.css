@@ -1,0 +1,346 @@
+:root {
+  --panel: rgba(38, 32, 40, 0.84);
+  --line: var(--line-dark);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 70% 8%, rgba(240, 88, 69, 0.1), transparent 38%),
+    var(--ink);
+  color: var(--cream);
+  font:
+    16px/1.6 Inter,
+    Arial,
+    sans-serif;
+}
+#genres {
+  max-width: 1280px;
+  margin: auto;
+  padding: clamp(20px, 4vw, 48px);
+}
+#genres h1,
+#genres h2 {
+  font-family: Lora, Georgia, serif;
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+#genres h1 {
+  font-size: clamp(30px, 4vw, 48px);
+}
+#genres h2 {
+  font-size: clamp(23px, 3vw, 32px);
+}
+#genres button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 1px solid var(--c, #6b7099);
+  border-radius: 8px;
+  padding: 9px 14px;
+  min-height: 44px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+#genres button[aria-pressed="true"] {
+  background: var(--c, #6b7099);
+  color: #1a161c;
+}
+#genres button:hover {
+  border-color: var(--coral);
+}
+#genres button:focus-visible,
+#genres a:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 3px;
+}
+#poles,
+#others {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: clamp(18px, 3vw, 32px);
+  align-items: start;
+}
+svg {
+  width: 100%;
+  height: auto;
+}
+.cluster {
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+.cluster.dim {
+  opacity: 0.22;
+}
+.cluster text {
+  fill: var(--cream);
+  font-size: 15px;
+  text-anchor: middle;
+}
+.cluster:focus-visible .hit,
+.cluster:hover .hit {
+  fill: #f7edde20;
+}
+.link {
+  stroke-width: 2;
+  stroke-dasharray: 4 6;
+  opacity: 0.7;
+}
+aside {
+  padding: clamp(16px, 2.4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: 0 16px 40px #0002;
+}
+aside ul {
+  list-style: none;
+  padding: 0;
+  max-height: 640px;
+  overflow: auto;
+}
+aside li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+aside a {
+  color: #ff9988;
+  text-underline-offset: 3px;
+}
+aside a:hover {
+  color: var(--cream);
+}
+#status {
+  color: #d9cfc4;
+}
+footer {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: #d9cfc4;
+  font-size: 13px;
+}
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .cluster text {
+    font-size: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cluster {
+    transition: none;
+  }
+}
+
+#cyl {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(6px, 3vw, 44px);
+  background: linear-gradient(
+    145deg,
+    rgba(247, 237, 222, 0.1),
+    rgba(247, 237, 222, 0.035)
+  );
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 28px clamp(8px, 3vw, 44px) 40px;
+  margin: 18px 0;
+  overflow: hidden;
+}
+#genres #cyl button {
+  --w: min(100%, 132px);
+  position: relative;
+  height: 500px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--cream);
+  border-radius: 14px;
+  transition:
+    transform 0.35s,
+    opacity 0.35s;
+}
+#cyl .card {
+  position: absolute;
+  top: 0;
+  bottom: 40px;
+  left: 50%;
+  width: var(--w);
+  translate: -50% 0;
+  background: #342d35;
+  border: 1px solid #f7edde18;
+  color: var(--cream);
+  border-radius: 12px 12px 0 0;
+  padding: 14px 8px;
+  box-sizing: border-box;
+  font-size: 13px;
+  line-height: 1.5;
+  transition:
+    box-shadow 0.35s,
+    background 0.35s;
+}
+#cyl .card b {
+  display: block;
+  font:
+    700 15px "Bricolage Grotesque",
+    sans-serif;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+#cyl .tube {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: var(--w);
+  translate: -50% 0;
+  height: var(--h);
+  border-radius: 0 0 50% 50%/0 0 22px 22px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--c), #fff 15%),
+    var(--c) 45%,
+    color-mix(in srgb, var(--c), #000 32%)
+  );
+  box-shadow: 0 16px 18px -8px #0005;
+  transform-origin: bottom;
+  animation: grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 0.12s);
+}
+#cyl .rim,
+#cyl .hole {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 44px;
+  top: -22px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--c), #fff 28%);
+}
+#cyl .hole {
+  left: 11%;
+  width: 78%;
+  height: 32px;
+  top: -16px;
+  background: color-mix(in srgb, var(--c), #000 30%);
+}
+#cyl .core {
+  position: absolute;
+  left: 19%;
+  width: 62%;
+  height: 52px;
+  top: -44px;
+  background: linear-gradient(90deg, #f7edde, #d7c8b8);
+  border-radius: 0 0 50% 50%/0 0 14px 14px;
+  transition: translate 0.45s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+#cyl .core i {
+  position: absolute;
+  left: 0;
+  top: -14px;
+  width: 100%;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--cream);
+  font:
+    700 clamp(15px, 2.4vw, 27px)/28px Lora,
+    Georgia,
+    serif;
+  font-style: normal;
+  color: color-mix(in srgb, var(--c), #000 25%);
+}
+#cyl .name {
+  position: absolute;
+  left: 0;
+  bottom: 36px;
+  width: 100%;
+  box-sizing: border-box;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 1px 3px #0008;
+  font-size: clamp(11px, 1.6vw, 17px);
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+#cyl .name strong {
+  display: block;
+  font-size: 1.6em;
+}
+#genres #cyl button:hover,
+#genres #cyl button:focus-visible,
+#genres #cyl button[aria-pressed="true"] {
+  transform: translateY(-12px);
+}
+#cyl button:hover .core,
+#cyl button:focus-visible .core,
+#cyl button[aria-pressed="true"] .core {
+  translate: 0 -26px;
+}
+#cyl button:hover .card,
+#cyl button:focus-visible .card,
+#cyl button[aria-pressed="true"] .card {
+  background: #453b43;
+  box-shadow: 0 14px 30px #0005;
+}
+#cyl button:hover .tube {
+  filter: brightness(1.12) saturate(1.2);
+}
+#cyl:has(button:hover) button:not(:hover),
+#cyl:has([aria-pressed="true"]) button[aria-pressed="false"]:not(:hover) {
+  opacity: 0.55;
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@media (max-width: 600px) {
+  #cyl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #genres #cyl button {
+    height: 420px;
+  }
+  #cyl .card p {
+    display: none;
+  }
+  #cyl .card b {
+    font-size: 10px;
+  }
+  #cyl .name {
+    writing-mode: horizontal-tb;
+    rotate: none;
+    bottom: 36px;
+    text-align: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #cyl *,
+  #cyl button {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (max-width: 380px) {
+  #genres {
+    padding: 18px 14px;
+  }
+  #cyl {
+    padding: 22px 6px 28px;
+    gap: 2px;
+  }
+}

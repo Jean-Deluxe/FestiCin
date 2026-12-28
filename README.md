@@ -15,14 +15,14 @@ Deux pages complémentaires présentent la méthodologie de travail et l'équipe
 
 ## Pages du projet
 
-| Page | Description |
-| --- | --- |
-| `index.html` | Accueil, navigation, récit principal et conclusion |
-| `pages/carte.html` | Carte interactive Leaflet des festivals |
-| `pages/frise.html` | Frise chronologique interactive réalisée avec p5.js |
-| `pages/portrait.html` | Visualisation des genres réalisée avec D3.js |
-| `methodologie.html` | Sources, démarche, outils et limites du projet |
-| `a-propos.html` | Présentation du projet et de l'équipe |
+| Page                  | Description                                         |
+| --------------------- | --------------------------------------------------- |
+| `index.html`          | Accueil, navigation, récit principal et conclusion  |
+| `pages/carte.html`    | Carte interactive Leaflet des festivals             |
+| `pages/frise.html`    | Frise chronologique interactive réalisée avec p5.js |
+| `pages/portrait.html` | Visualisation des genres réalisée avec D3.js        |
+| `methodologie.html`   | Sources, démarche, outils et limites du projet      |
+| `a-propos.html`       | Présentation du projet et de l'équipe               |
 
 ## Données
 
@@ -74,7 +74,23 @@ Le site peut aussi être ouvert directement avec Live Server dans Visual Studio 
 ├── a-propos.html
 ├── css/
 │   ├── style.css
-│   └── tokens.css
+│   ├── tokens.css
+│   ├── a-propos.css
+│   ├── methodologie.css
+│   └── pages/
+│       ├── carte.css
+│       ├── frise.css
+│       └── portrait.css
+├── js/
+│   ├── data-config.js
+│   ├── index.js
+│   ├── a-propos.js
+│   ├── methodologie.js
+│   └── pages/
+│       ├── carte.js
+│       ├── frise.js
+│       ├── portrait.js
+│       └── portrait-cylinders.js
 ├── data/
 │   ├── festivals_cinema_684.csv
 │   └── festivals_cinema_684.json
@@ -82,14 +98,17 @@ Le site peut aussi être ouvert directement avec Live Server dans Visual Studio 
 │   ├── carte.html
 │   ├── frise.html
 │   └── portrait.html
-└── img/                 # portraits utilisés par la page À propos
 ```
+
+Les portraits de l'équipe sont facultatifs : si les fichiers ne sont pas présents dans `img/`, la page affiche les initiales.
 
 ## Fonctionnement
 
 La page d'accueil intègre les trois visualisations dans des éléments `iframe`. Elle ajuste automatiquement leur hauteur lorsqu'elles lui transmettent leur dimension.
 
-Les visualisations chargent actuellement les données depuis GitHub ainsi que les bibliothèques depuis des CDN. Une connexion Internet est donc nécessaire pour bénéficier de toutes les fonctionnalités.
+Les visualisations chargent leurs données principales depuis GitHub et leurs bibliothèques depuis des CDN. La page des genres utilise `data/festivals_cinema_684.json` comme copie de secours. Une connexion Internet reste nécessaire pour toutes les fonctionnalités des visualisations.
+
+L'URL principale des données est centralisée dans `js/data-config.js` et partagée par la carte, la frise et le portrait.
 
 ## Limites
 

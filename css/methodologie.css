@@ -1,0 +1,121 @@
+/* Couleurs de secours, remplacées par tokens.css s’il est présent */
+:root {
+  --noir: #1a161c;
+  --creme: #f7edde;
+  --beige: #ecdecb;
+  --rouge: #f05845;
+  --brique: #a93226;
+  --surface: #fff9f0;
+  --radius-md: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--creme);
+  color: var(--noir);
+  font:
+    16px/1.6 Inter,
+    sans-serif;
+}
+header,
+section,
+footer {
+  padding: 56px max(24px, calc((100% - 1100px) / 2));
+}
+.sombre {
+  background: var(--noir);
+  color: var(--creme);
+}
+.beige {
+  background: var(--beige);
+}
+h1,
+h2,
+.chiffres b {
+  font-family: Lora, serif;
+  font-weight: 400;
+  line-height: 1.1;
+}
+h1 {
+  font-size: clamp(40px, 6vw, 76px);
+  margin: 8px 0 16px;
+}
+h2 {
+  font-size: clamp(28px, 4vw, 44px);
+  margin: 0 0 28px;
+}
+h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+.surtitre {
+  font:
+    13px "IBM Plex Mono",
+    monospace;
+  text-transform: uppercase;
+  color: var(--brique);
+  margin: 0 0 8px;
+}
+.sombre .surtitre,
+.sombre .chiffres b {
+  color: var(--rouge);
+}
+a {
+  color: inherit;
+}
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 20px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.grille > * {
+  background: var(--surface);
+  color: var(--noir);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+.grille p {
+  margin: 0 0 8px;
+}
+.etapes {
+  counter-reset: e;
+}
+.etapes li::before {
+  counter-increment: e;
+  content: "0" counter(e);
+  display: block;
+  font:
+    32px Lora,
+    serif;
+  color: var(--brique);
+}
+.chiffres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+}
+.chiffres span {
+  display: grid;
+}
+.chiffres b {
+  font-size: 52px;
+}
+.bouton {
+  display: inline-block;
+  background: var(--rouge);
+  color: var(--noir);
+  padding: 12px 22px;
+  margin: 0 8px 8px 0;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.etapes {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+}
