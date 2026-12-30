@@ -11,7 +11,7 @@ const solo = {};
 document.querySelectorAll(".cluster").forEach((el) => (solo[el.__data__.code] = el.__data__.items.length));
 const codes = { "Court métrage": "C", Documentaire: "D", "Fiction longue": "F", Animation: "A" };
 const info = [...nav.children].map((b) => {
-  const [name, n, pct] = b.textContent.split(" · ");
+  const [name, n, pct] = b.textContent.split(" - ");
   return { name, n: +n, pct, b, c: b.style.getPropertyValue("--c") };
 });
 
@@ -96,7 +96,7 @@ try {
     tag.className = "tag";
     tag.setAttribute("aria-label", `${c.d.name} : ${c.d.n} festivals, ${c.d.pct}, dont ${only} uniquement ce genre`);
     tag.innerHTML = `<span class="text" aria-hidden="true">
-      <b>${letters(c.d.name)}</b><span>${letters(`${c.d.n} festivals · ${c.d.pct}`)}</span>
+      <b>${letters(c.d.name)}</b><span>${letters(`${c.d.n} festivals - ${c.d.pct}`)}</span>
       <span>${letters(`dont ${only} uniquement ce genre`)}</span></span>`;
     const label = document.createElement("div");
     label.className = "label";

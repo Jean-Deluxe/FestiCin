@@ -12,7 +12,7 @@ document.querySelectorAll(".cluster").forEach((el) => (solo[el.__data__.code] = 
 const codes = { "Court métrage": "C", Documentaire: "D", "Fiction longue": "F", Animation: "A" };
 const info = [...nav.children]
   .map((b) => {
-    const [name, n, pct] = b.textContent.split(" · ");
+    const [name, n, pct] = b.textContent.split(" - ");
     return { name, n: +n, pct, b, c: b.style.getPropertyValue("--c") };
   })
   .sort((a, b) => a.n - b.n);
