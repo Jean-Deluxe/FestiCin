@@ -165,7 +165,7 @@ function draw(combos, total, onPick) {
     .attr("y", (d) => R(d.items.length) + 18)
     .text(
       (d) =>
-        `${d.genres.map((g) => g.short).join(" + ")}${d.genres.length === 1 ? " seul" : ""} - ${d.items.length}`,
+        `${d.genres.map((g) => g.short).join(" + ")}${d.genres.length === 1 ? " seul" : ""} : ${d.items.length}`,
     );
   return {
     highlight: (test) =>
@@ -251,7 +251,7 @@ try {
   button(
     "#others",
     "other",
-    `Autre - ${other.length}`,
+    `Autre : ${other.length}`,
     "#6B7099",
     other,
     () => false,
@@ -259,7 +259,7 @@ try {
   button(
     "#others",
     "unknown",
-    `Non renseigné - ${unknown.length}`,
+    `Non renseigné : ${unknown.length}`,
     "#6B7099",
     unknown,
     () => false,
