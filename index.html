@@ -4,25 +4,49 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Où se montre le cinéma ?</title>
+    <link rel="icon" type="image/png" href="img/logo.png" />
+    <link rel="apple-touch-icon" href="img/logo.png" />
     <link
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Inter:wght@400;600&family=Lora&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/navigation.css" />
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
     <!-- ACCUEIL -->
     <header class="sombre" id="accueil">
       <nav class="site-nav" aria-label="Navigation principale">
-        <b class="mono">CINÉMA / TERRITOIRES</b>
-        <div class="site-nav__links">
-          <a href="#carte">01 <span>Carte</span></a>
-          <a href="#frise">02 <span>Frise</span></a>
-          <a href="#portrait">03 <span>Portrait</span></a>
+        <a class="site-nav__brand" href="#accueil" aria-label="Accueil — Festiciné">
+          <img src="img/logo.png" alt="Festiciné" />
+        </a>
+        <button
+          class="site-nav__toggle"
+          type="button"
+          aria-controls="site-menu"
+          aria-expanded="false"
+          aria-label="Ouvrir le menu"
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+        <div class="site-nav__links" id="site-menu">
+          <details class="site-nav__item">
+            <summary>
+              Récit <span class="site-nav__chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="site-nav__submenu">
+              <a href="#accueil">Introduction</a>
+              <a href="#carte">01 / La carte</a>
+              <a href="#frise">02 / La frise</a>
+              <a href="#portrait">03 / Le portrait</a>
+              <a href="#conclusion">Conclusion</a>
+            </div>
+          </details>
           <a href="methodologie.html">Méthodologie</a>
           <a href="a-propos.html">À propos</a>
-          <a href="#conclusion">Conclusion</a>
         </div>
       </nav>
       <div class="deux">
@@ -30,9 +54,16 @@
           <p class="surtitre">Récit interactif / France 2019</p>
           <h1>Où se montre<br />le cinéma ?</h1>
           <p>Les festivals en France, photographie 2019</p>
-          <a class="bouton" href="#prologue">Entrer dans le récit ↓</a>
+          <a class="bouton" href="#prologue">Entrer dans le récit</a>
         </div>
-        <div class="bobine" aria-hidden="true"></div>
+        <object type="image/svg+xml" data="img/banner.svg" style="width:100%"></object>
+        <!-- <img
+          class="banner-art"
+          src="img/banner.svg"
+          alt=""
+          aria-hidden="true"
+          draggable="false"
+        /> -->
       </div>
     </header>
 
@@ -171,6 +202,7 @@
       </div>
     </footer>
 
+    <script src="js/navigation.js"></script>
     <script src="js/index.js"></script>
   </body>
 </html>

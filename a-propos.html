@@ -4,16 +4,51 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>À propos · Où se montre le cinéma ?</title>
+    <link rel="icon" type="image/png" href="img/logo.png" />
+    <link rel="apple-touch-icon" href="img/logo.png" />
     <link
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Inter:wght@400;600&family=Lora&display=swap"
       rel="stylesheet"
     />
 
     <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/navigation.css" />
     <link rel="stylesheet" href="css/a-propos.css" />
   </head>
   <body>
-    <header class="sombre">
+    <header class="sombre page-header">
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a class="site-nav__brand" href="index.html#accueil" aria-label="Accueil — Festiciné">
+          <img src="img/logo.png" alt="Festiciné" />
+        </a>
+        <button
+          class="site-nav__toggle"
+          type="button"
+          aria-controls="site-menu"
+          aria-expanded="false"
+          aria-label="Ouvrir le menu"
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+        <div class="site-nav__links" id="site-menu">
+          <details class="site-nav__item">
+            <summary>
+              Récit <span class="site-nav__chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="site-nav__submenu">
+              <a href="index.html#accueil">Introduction</a>
+              <a href="index.html#carte">01 / La carte</a>
+              <a href="index.html#frise">02 / La frise</a>
+              <a href="index.html#portrait">03 / Le portrait</a>
+              <a href="index.html#conclusion">Conclusion</a>
+            </div>
+          </details>
+          <a href="methodologie.html">Méthodologie</a>
+          <a href="a-propos.html" aria-current="page">À propos</a>
+        </div>
+      </nav>
       <p class="surtitre">À propos</p>
       <h1>L’équipe derrière le récit</h1>
       <p>Quatre rôles, une même question : où se montre le cinéma ?</p>
@@ -123,6 +158,7 @@
       <a href="index.html">← Retour au récit</a> ·
       <a href="methodologie.html">Voir la méthodologie</a>
     </footer>
+    <script src="js/navigation.js"></script>
     <script src="js/a-propos.js"></script>
   </body>
 </html>

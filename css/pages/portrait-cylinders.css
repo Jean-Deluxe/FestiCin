@@ -1,0 +1,127 @@
+#cyl3d {
+  position: relative;
+  margin: 18px 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  color: var(--cream);
+  background:
+    radial-gradient(
+      ellipse at 50% 30%,
+      rgba(240, 88, 69, 0.12),
+      transparent 58%
+    ),
+    radial-gradient(ellipse at center, rgba(247, 237, 222, 0.055), transparent 68%),
+    var(--ink);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+}
+
+#cyl3d canvas {
+  display: block;
+  touch-action: pan-y;
+}
+
+#cyl3d .tag,
+#cyl3d .label {
+  position: absolute;
+  width: 23%;
+  max-width: 220px;
+  translate: -50% 0;
+  text-align: center;
+}
+
+#genres #cyl3d .tag,
+#genres #cyl3d .tag[aria-pressed="true"] {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+#cyl3d .tag {
+  cursor: pointer;
+}
+
+#cyl3d .tag:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 5px;
+}
+
+#cyl3d .text,
+#cyl3d .text b,
+#cyl3d .text > span {
+  display: block;
+}
+
+#cyl3d .text {
+  min-height: 96px;
+  color: var(--cream);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+#cyl3d .text b {
+  color: var(--c);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+#cyl3d .word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+#cyl3d .ch {
+  display: inline-block;
+  opacity: 0;
+  transform: translate(var(--dx), var(--dy)) scale(0.1) rotate(200deg);
+  transition:
+    transform 0.35s ease-in,
+    opacity 0.3s;
+}
+
+#cyl3d .tag.on .ch {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 0.6s cubic-bezier(0.2, 1.3, 0.4, 1) var(--d),
+    opacity 0.2s var(--d);
+}
+
+#cyl3d .label {
+  color: rgba(247, 237, 222, 0.78);
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+#cyl3d .label b,
+#cyl3d .label span {
+  display: block;
+}
+
+#cyl3d .label b {
+  font-weight: 500;
+}
+
+#cyl3d .label span {
+  color: var(--c);
+  font-family: Lora, Georgia, serif;
+  font-size: 1.4em;
+}
+
+@media (max-width: 600px) {
+  #cyl3d .text {
+    font-size: 10px;
+  }
+
+  #cyl3d .label {
+    font-size: 10px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cyl3d .ch {
+    transition: none !important;
+  }
+}

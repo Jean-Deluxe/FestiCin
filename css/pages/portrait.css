@@ -7,9 +7,7 @@
 }
 body {
   margin: 0;
-  background:
-    radial-gradient(ellipse at 70% 8%, rgba(240, 88, 69, 0.1), transparent 38%),
-    var(--ink);
+  
   color: var(--cream);
   font:
     16px/1.6 Inter,
@@ -19,7 +17,7 @@ body {
 #genres {
   max-width: 1280px;
   margin: auto;
-  padding: clamp(20px, 4vw, 48px);
+  padding: clamp(24px, 4vw, 48px);
 }
 #genres h1,
 #genres h2 {
@@ -337,7 +335,7 @@ footer {
 }
 @media (max-width: 380px) {
   #genres {
-    padding: 18px 14px;
+    padding: 24px 24px;
   }
   #cyl {
     padding: 22px 6px 28px;

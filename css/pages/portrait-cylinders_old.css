@@ -1,0 +1,19 @@
+#cyl3d {
+  margin: 18px 0;
+  padding-bottom: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 50% 35%, #4a3440, #1a161c 75%);
+}
+#cyl3d canvas { display: block; touch-action: pan-y; }
+#cyl3d .captions { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 auto; }
+#genres #cyl3d button { margin: 0 6px; padding: 10px 4px; text-align: center; }
+#genres #cyl3d button[aria-pressed="true"] { color: #1a161c; }
+#cyl3d button b { display: block; font-size: 1.25em; }
+#cyl3d button strong { display: block; font-size: 0.85em; }
+#cyl3d button p { margin: 4px 0 0; font-size: 0.78em; line-height: 1.4; }
+@media (max-width: 600px) {
+  #genres #cyl3d button { margin: 0 2px; font-size: 11px; }
+  #cyl3d button p, #cyl3d button strong { display: none; }
+}
